@@ -247,21 +247,28 @@ img { max-width:100%; display:block; }
 }
 
 /* ── VÍDEO DO UPSELL (9:16, começa mudo; o selo ativa o som) ── */
-.upsell-video-wrap { position: relative; width: 100%; max-width: min(400px, 92vw); aspect-ratio: 9 / 16; margin: 24px auto 0; border-radius: 16px; overflow: hidden; background: #3a2414; box-shadow: 0 12px 34px rgba(0,0,0,.18); }
+.upsell-video-wrap { position: relative; width: 100%; max-width: min(400px, 92vw); aspect-ratio: 9 / 16; margin: 0 auto 20px; border-radius: 16px; overflow: hidden; background: #3a2414; box-shadow: 0 12px 34px rgba(0,0,0,.18); }
 .upsell-video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
 .upsell-video-som {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2; white-space: nowrap;
   width: max-content; max-width: 86%; padding: 14px 22px; border: 2px solid rgba(255,255,255,.85); border-radius: 999px;
   background: rgba(0,0,0,.68); color: #fff; font-family: inherit; font-size: 20px; font-weight: 800; line-height: 1.25;
-  text-align: center; text-wrap: balance; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  text-align: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.35);
   animation: upsell-video-pulsa 1.6s ease-in-out infinite;
 }
 .upsell-video-som[hidden] { display: none; }
 .upsell-video-som:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-@keyframes upsell-video-pulsa { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.06); } }
+@keyframes upsell-video-pulsa { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .upsell-video-som { animation: none; } }
-@media (max-width: 420px) { .upsell-video-som { font-size: 18px; padding: 12px 18px; max-width: 90%; } }
+@media (max-width: 420px) { .upsell-video-som { font-size: 18px; padding: 12px 18px; max-width: none; } }
+@media (max-width: 350px) { .upsell-video-som { font-size: 16px; padding: 11px 14px; } }
+/* topo: preço logo abaixo do vídeo e o selo de garantia logo abaixo do botão */
+.hv .cta-box { margin: 4px 0 18px; }
+.hv .cta-box + .hv-badge { margin-bottom: 18px; }
+.hv + .wrap .hv-img { margin-top: 26px; }
+.hv + .wrap .hv-desc { text-align: center; }
 </style>
+<link rel="preload" as="image" href="/caderno-passatempos2/upsell-passatempos-v2-poster.webp" type="image/webp" fetchpriority="high">
 </head>
 <body>
 
@@ -270,25 +277,13 @@ img { max-width:100%; display:block; }
 
 <!-- HERO (padrão /italiano-v2): pergunta, resposta, mockup e parágrafo -->
 <section class="hv">
-  <div class="hv-badge"><strong>✅ Oferta exclusiva deste&nbsp;pedido</strong><span>15 dias de garantia incondicional</span></div>
-  <h1><span class="hv-q">Lembra dos passatempos de banca de jornal?</span><span class="hv-a">A gente fez 200 deles em italiano.</span></h1>
-  <div class="hv-img"><img src="mockup-200-passatempos.webp" alt="200 Passatempos em Italiano — capa e páginas de amostra (caça-palavras, palavras cruzadas, complete a frase e ligue as colunas)" width="1200" height="1200" loading="eager" fetchpriority="high" decoding="async"></div>
-  <p class="hv-desc">Os mapas são a mesa de estudo. Isto aqui é o sofá: sem ordem certa, sem lição marcada, sem nada pra terminar. <b>Abre, circula uma palavra, fecha. Isso já conta.</b></p>
-</section>
-
-<div class="wrap">
-
-
-  <!-- PARÁGRAFO 3 -->
-  <p class="fmt-lead">São mais de 200 passatempos:</p>
-  <ul class="fmt-grid"><li>🧩 Caça-palavras</li><li>✏️ Palavras cruzadas</li><li>🔤 Complete a frase</li><li>🔗 Ligue as colunas</li></ul>
-
+  <h1><span class="hv-q">Lembra dos passatempos de banca de jornal?</span></h1>
   <!-- VÍDEO DO UPSELL (9:16): começa sozinho e mudo; o selo ativa o som e recomeça do início -->
   <div class="upsell-video-wrap">
-    <video class="upsell-video" id="upsell-video" autoplay muted loop playsinline preload="auto"
-           poster="upsell-passatempos-poster.jpg" width="720" height="1280"
-           aria-label="Vídeo: como adicionar os passatempos ao seu pedido">
-      <source data-src="upsell-passatempos.mp4" type="video/mp4">
+    <video class="upsell-video" id="upsell-video" autoplay muted playsinline preload="auto"
+           poster="upsell-passatempos-v2-poster.webp" width="720" height="1280"
+           aria-label="Vídeo: conheça os 200 Passatempos em Italiano">
+      <source data-src="upsell-passatempos-v2.mp4" type="video/mp4">
     </video>
     <button class="upsell-video-som" id="upsell-video-som" type="button">🔊 Toque para ativar o som</button>
   </div>
@@ -328,7 +323,6 @@ img { max-width:100%; display:block; }
     });
   })();
   </script>
-
   <!-- BOTÃO 0 (Wiapy) — logo no começo, dentro do quadro de preço -->
   <div class="cta-box">
     <div class="itp-total-label">Só neste pedido</div>
@@ -351,6 +345,18 @@ img { max-width:100%; display:block; }
   });
     </script>
   </div>
+  <div class="hv-badge"><strong>✅ Oferta exclusiva deste&nbsp;pedido</strong><span>15 dias de garantia incondicional</span></div>
+</section>
+
+<div class="wrap">
+
+  <div class="hv-img"><img src="mockup-200-passatempos.webp" alt="200 Passatempos em Italiano — capa e páginas de amostra (caça-palavras, palavras cruzadas, complete a frase e ligue as colunas)" width="1200" height="1200" loading="lazy" decoding="async"></div>
+  <p class="hv-desc">Os mapas são a mesa de estudo. Isto aqui é o sofá: sem ordem certa, sem lição marcada, sem nada pra terminar. <b>Abre, circula uma palavra, fecha. Isso já conta.</b></p>
+
+  <!-- PARÁGRAFO 3 -->
+  <p class="fmt-lead">São mais de 200 passatempos:</p>
+  <ul class="fmt-grid"><li>🧩 Caça-palavras</li><li>✏️ Palavras cruzadas</li><li>🔤 Complete a frase</li><li>🔗 Ligue as colunas</li></ul>
+
 
 
 </div>
