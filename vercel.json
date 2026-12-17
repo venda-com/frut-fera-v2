@@ -4,6 +4,8 @@
   "framework": null,
   "cleanUrls": true,
   "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "mapasdoitaliano.online" }], "destination": "/italiano-v2/index.html" },
+    { "source": "/", "has": [{ "type": "host", "value": "www.mapasdoitaliano.online" }], "destination": "/italiano-v2/index.html" },
     { "source": "/", "destination": "/index.html" },
     { "source": "/frutiferas", "destination": "/frutiferas.html" },
     { "source": "/horta", "destination": "/horta.html" },
